@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presencia Zenú | El Despertar Audiovisual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #d9a441;
+            --crema: #fdfaf5;
+            --oscuro: #121212;
+            --texto-suave: #555;
+            --borde: #e0e0e0;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { background: var(--crema); font-family: 'Space Grotesk', sans-serif; color: var(--oscuro); padding-top: 70px; }
+
+        /* ===== NAVBAR FIJO ===== */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 3000;
+            background: var(--oscuro); color: white; padding: 10px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 3px solid var(--oro);
+        }
+        .logo { font-family: 'Syne', sans-serif; color: var(--oro); text-decoration: none; font-weight: 800; }
+        nav ul { display: flex; gap: 20px; list-style: none; }
+        nav a { color: white; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--oro); }
+
+        /* ===== CONTENEDOR PRINCIPAL (LAYOUT BLOG) ===== */
+        .main-container {
+            max-width: 1200px; margin: 20px auto; display: grid;
+            grid-template-columns: 1fr 300px; gap: 30px; padding: 0 5%;
+        }
+
+        /* ===== COLUMNA IZQUIERDA: ENTRADAS ===== */
+        /* Banner Principal (El Despertar Audiovisual) */
+        .main-feature {
+            grid-column: 1 / -1; background: white; border: 1px solid var(--borde); margin-bottom: 30px;
+        }
+        .feature-img { width: 100%; height: 350px; background: #ddd; object-fit: cover; }
+        .feature-content { padding: 25px; }
+        .feature-content h1 { font-family: 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; }
+
+        /* Cuadrícula de Noticias (3 columnas) */
+        .news-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        }
+        .post-card { background: white; border: 1px solid var(--borde); transition: 0.3s; }
+        .post-card:hover { border-color: var(--oro); transform: translateY(-5px); }
+        .post-img { width: 100%; height: 160px; background: #eee; object-fit: cover; }
+        .post-info { padding: 15px; }
+        .post-info h3 { font-size: 0.95rem; line-height: 1.3; margin-bottom: 10px; height: 3.9em; overflow: hidden; }
+        .meta { font-size: 0.7rem; color: var(--texto-suave); margin-bottom: 10px; }
+
+        /* ===== COLUMNA DERECHA: SIDEBAR ===== */
+        .sidebar { display: flex; flex-direction: column; gap: 30px; }
+        .widget { background: white; padding: 20px; border: 1px solid var(--borde); }
+        .widget-title { font-family: 'Syne', sans-serif; font-size: 0.9rem; text-transform: uppercase; border-bottom: 2px solid var(--oro); margin-bottom: 15px; padding-bottom: 5px; }
+        
+        .profile-box { text-align: center; }
+        .avatar { width: 80px; height: 80px; border-radius: 50%; background: #ccc; margin-bottom: 10px; }
+        
+        .popular-post { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+        .popular-post img { width: 100%; height: 100px; background: #eee; }
+
+        /* ===== PIE DE PÁGINA (ESTILO BLOG) ===== */
+        footer {
+            background: var(--oscuro); color: #888; padding: 40px 5%;
+            margin-top: 50px; text-align: center; border-top: 5px solid var(--oro);
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 900px) {
+            .main-container { grid-template-columns: 1fr; }
+            .news-grid { grid-template-columns: repeat(2, 1fr); }
+            .menu-toggle { display: block; }
+            nav ul {
+                position: fixed; top: 60px; left: -100%; width: 100%; height: 100vh;
+                background: var(--oscuro); flex-direction: column; align-items: center; padding-top: 50px; transition: 0.4s;
+            }
+            nav ul.active { left: 0; }
+        }
+        @media (max-width: 600px) {
+            .news-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">PRESENCIA ZENÚ</a>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav>
+        <ul id="menu">
+            <li><a href="#">Página Principal</a></li>
+            <li><a href="#">Archivo</a></li>
+            <li><a href="#">Etiquetas</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="main-container">
+    
+    <article class="main-feature">
+        <img src="https://via.placeholder.com/1200x400" alt="El Despertar Audiovisual" class="feature-img">
+        <div class="feature-content">
+            <div class="meta">Publicado por Eduardo Peña Nova el febrero 27, 2026</div>
+            <h1>El Despertar Audiovisual del Pueblo Zenú</h1>
+            <p style="color:var(--texto-suave)">Resumen de la importancia del cine y la comunicación propia en nuestro territorio...</p>
+        </div>
+    </article>
+
+    <main class="news-grid">
+        
+        <div class="post-card">
+            <img src="https://via.placeholder.com/400x250" alt="Presencia Zenú" class="post-img">
+            <div class="post-info">
+                <div class="meta">febrero 25, 2026</div>
+                <h3>PRESENCIA ZENÚ: Resguardo, territorio y vida</h3>
+                <a href="#" style="color:var(--oro); font-size:0.8rem; font-weight:700; text-decoration:none;">LEER MÁS</a>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://via.placeholder.com/400x250" alt="Ramiro Sandoval" class="post-img">
+            <div class="post-info">
+                <div class="meta">febrero 23, 2026</div>
+                <h3>Ramiro Sandoval Mercado: Maestro Zenú que defendió la autonomía</h3>
+                <a href="#" style="color:var(--oro); font-size:0.8rem; font-weight:700; text-decoration:none;">LEER MÁS</a>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://via.placeholder.com/400x250" alt="Alfonso Talaigua" class="post-img">
+            <div class="post-info">
+                <div class="meta">febrero 21, 2026</div>
+                <h3>Alfonso Talaigua: El hombre que cumplió la profecía</h3>
+                <a href="#" style="color:var(--oro); font-size:0.8rem; font-weight:700; text-decoration:none;">LEER MÁS</a>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://via.placeholder.com/400x250" alt="Gerardo Moreno" class="post-img">
+            <div class="post-info">
+                <div class="meta">febrero 19, 2026</div>
+                <h3>Entre el liderazgo y la persecución: Gerardo Moreno Florez</h3>
+                <a href="#" style="color:var(--oro); font-size:0.8rem; font-weight:700; text-decoration:none;">LEER MÁS</a>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://via.placeholder.com/400x250" alt="Riqueza Cultural" class="post-img">
+            <div class="post-info">
+                <div class="meta">febrero 18, 2026</div>
+                <h3>"El toque amigo del Zenú" y la riqueza cultural de San Andrés</h3>
+                <a href="#" style="color:var(--oro); font-size:0.8rem; font-weight:700; text-decoration:none;">LEER MÁS</a>
+            </div>
+        </div>
+
+        <div class="post-card">
+            <img src="https://via.placeholder.com/400x250" alt="Alejandro Terán" class="post-img">
+            <div class="post-info">
+                <div class="meta">febrero 18, 2026</div>
+                <h3>Alejandro Terán: Voz del Pueblo Zenú, silenciado por la violencia</h3>
+                <a href="#" style="color:var(--oro); font-size:0.8rem; font-weight:700; text-decoration:none;">LEER MÁS</a>
+            </div>
+        </div>
+
+    </main>
+
+    <aside class="sidebar">
+        
+        <div class="widget profile-box">
+            <div class="avatar" style="margin: 0 auto 10px;"></div>
+            <h4 style="font-size:0.9rem">Eduardo Peña Nova</h4>
+            <p style="font-size:0.75rem; color:var(--texto-suave)">Resguardo Pueblo Zenú, Caribe Colombiano.</p>
+            <a href="#" style="font-size:0.7rem; color:var(--oro)">Ver Perfil</a>
+        </div>
+
+        <div class="widget">
+            <h4 class="widget-title">Archivo del Blog</h4>
+            <select style="width:100%; padding:5px; border:1px solid #ddd;">
+                <option>Seleccionar mes</option>
+                <option>Febrero 2026 (10)</option>
+            </select>
+        </div>
+
+        <div class="widget">
+            <h4 class="widget-title">Entradas populares</h4>
+            <div class="popular-post">
+                <img src="https://via.placeholder.com/300x150" alt="Legado">
+                <p style="font-size:0.8rem; font-weight:700;">Una voz menos, mil voces más: Paula Flórez Suárez</p>
+            </div>
+            <div class="popular-post">
+                <img src="https://via.placeholder.com/300x150" alt="Lucha">
+                <p style="font-size:0.8rem; font-weight:700;">El Legado Vigente: Pedro Jerónimo Dignatarios</p>
+            </div>
+        </div>
+
+    </aside>
+</div>
+
+<footer>
+    <p><strong>PRESENCIA ZENÚ</strong> | Memoria, Identidad y Territorio</p>
+    <p style="font-size:0.7rem; margin-top:10px;">© 2026 Resguardo Indígena de San Andrés de Sotavento, Córdoba y Sucre.</p>
+    <p style="font-size:0.7rem; color:var(--oro);">Diseñado para la nueva generación del pueblo Zenú</p>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById("menu").classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>
